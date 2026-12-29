@@ -543,19 +543,19 @@
       </div>
 
       <!-- 2. PILL CAPSULE SHOP HEADER -->
-      <header class="px-3.5 sm:px-6 pt-4 pb-2">
-        <div class="pill-header rounded-full px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2.5 sm:gap-3.5">
+      <header class="px-2.5 sm:px-6 pt-4 pb-2">
+        <div class="pill-header rounded-full px-2.5 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3.5">
           <!-- Left: Logo + Sparkle + Brand Name + OPEN/CLOSED + Subtitle -->
-          <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
-            <button type="button" onclick="switchTab('home')" class="relative shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-full p-[2.5px] theme-ring-grad shadow-sm transition-transform active:scale-95">
+          <div class="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-1">
+            <button type="button" onclick="switchTab('home')" class="relative shrink-0 w-11 h-11 sm:w-14 sm:h-14 rounded-full p-[2.5px] theme-ring-grad shadow-sm transition-transform active:scale-95">
               <img id="headerLogo" src="https://i.postimg.cc/d3Ly468J/IMG-1296.jpg" alt="milkmeow shop Logo" class="w-full h-full object-cover rounded-full bg-white" onerror="this.src='https://placehold.co/120x120/FFE8F2/DB548C?text=M'" />
               <span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full theme-btn-grad text-white border-2 border-white flex items-center justify-center text-[10px] leading-none shadow-xs">✦</span>
             </button>
 
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <h1 id="headerStoreName" class="shop-title-cute text-xl sm:text-2xl font-bold leading-tight truncate">milkmeow shop</h1>
-                <span id="headerStatusBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-[#E8FBF2] text-[#2B9A6E] border border-[#BDEFD9]">
+              <div class="flex items-center gap-1.5 sm:gap-2 flex-nowrap min-w-0">
+                <h1 id="headerStoreName" class="shop-title-cute text-[17px] sm:text-2xl font-bold leading-tight truncate">milkmeow shop</h1>
+                <span id="headerStatusBadge" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full text-[9.5px] sm:text-[11px] font-semibold bg-[#E8FBF2] text-[#2B9A6E] border border-[#BDEFD9]">
                   <span class="w-1.5 h-1.5 rounded-full bg-[#36B37E]"></span>
                   OPEN
                 </span>
@@ -568,7 +568,7 @@
 
           <!-- Right: Mini CD Music Player Button with Floating Notes -->
           <div class="relative shrink-0" id="musicBtnContainer">
-            <button id="headerMusicBtn" type="button" onclick="toggleBackgroundMusic(event)" aria-label="เปิดหรือปิดเพลงประกอบ" class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full p-[3px] theme-ring-grad shadow-sm transition-transform active:scale-95">
+            <button id="headerMusicBtn" type="button" onclick="toggleBackgroundMusic(event)" aria-label="เปิดหรือปิดเพลงประกอบ" class="relative w-11 h-11 sm:w-14 sm:h-14 rounded-full p-[3px] theme-ring-grad shadow-sm transition-transform active:scale-95">
               <div id="headerCdDisc" class="relative w-full h-full rounded-full overflow-hidden bg-white">
                 <img id="headerCdCover" src="https://i.postimg.cc/d3Ly468J/IMG-1296.jpg" alt="Music CD" class="w-full h-full object-cover opacity-90" onerror="this.src='https://placehold.co/120x120/FFEBF4/DB548C?text=♪'" />
                 <!-- CD Center Hole -->
@@ -1829,8 +1829,8 @@
       if (badge) {
         const isOpen = st.status !== 'CLOSED';
         badge.className = isOpen
-          ? 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-[#E8FBF2] text-[#2B9A6E] border border-[#BDEFD9]'
-          : 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-[#FFEBF1] text-[#D1547F] border border-[#F8C8D7]';
+          ? 'shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full text-[9.5px] sm:text-[11px] font-semibold bg-[#E8FBF2] text-[#2B9A6E] border border-[#BDEFD9]'
+          : 'shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full text-[9.5px] sm:text-[11px] font-semibold bg-[#FFEBF1] text-[#D1547F] border border-[#F8C8D7]';
         badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isOpen ? 'bg-[#36B37E]' : 'bg-[#E56893]'}"></span>${isOpen ? 'OPEN' : 'CLOSED'}`;
       }
     }
