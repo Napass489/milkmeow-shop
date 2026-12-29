@@ -5,28 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>milkmeow shop — กลางเดิมพัน รับส่งของขวัญFF</title>
   <meta id="metaDescription" name="description" content="milkmeow shop — กลางเดิมพัน รับส่งของขวัญFF | ส่งสลิปช้าสุดไม่เกิน 15 นาที ค้านช็อตยึดเสียงกลางเป็นหลัก" />
+  <link rel="canonical" href="https://milkmeowshop.mywebb09.workers.dev/" />
 
   <!-- Open Graph / Link Preview (LINE, Facebook, Messenger, Discord, iMessage) -->
   <meta property="og:type" content="website" />
+  <meta id="ogUrl" property="og:url" content="https://milkmeowshop.mywebb09.workers.dev/" />
   <meta property="og:locale" content="th_TH" />
   <meta id="ogSiteName" property="og:site_name" content="milkmeow shop" />
   <meta id="ogTitle" property="og:title" content="milkmeow shop — กลางเดิมพัน รับส่งของขวัญFF" />
   <meta id="ogDescription" property="og:description" content="กลางเดิมพัน รับส่งของขวัญFF • ส่งสลิปช้าสุดไม่เกิน 15 นาที ค้านช็อตยึดเสียงกลางเป็นหลัก 🎀" />
-  <meta id="ogImage" property="og:image" content="https://i.postimg.cc/d3Ly468J/IMG-1296.jpg" />
-  <meta id="ogImageUrl" property="og:image:url" content="https://i.postimg.cc/d3Ly468J/IMG-1296.jpg" />
-  <meta id="ogImageSecure" property="og:image:secure_url" content="https://i.postimg.cc/d3Ly468J/IMG-1296.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
+  <meta id="ogImage" property="og:image" content="https://i.postimg.cc/y8Mg9NFD/mi-m-ch-x-86-20261229234956.png" />
+  <meta id="ogImageUrl" property="og:image:url" content="https://i.postimg.cc/y8Mg9NFD/mi-m-ch-x-86-20261229234956.png" />
+  <meta id="ogImageSecure" property="og:image:secure_url" content="https://i.postimg.cc/y8Mg9NFD/mi-m-ch-x-86-20261229234956.png" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta id="ogImageAlt" property="og:image:alt" content="milkmeow shop — กลางเดิมพัน รับส่งของขวัญFF" />
-  <link id="imageSrcLink" rel="image_src" href="https://i.postimg.cc/d3Ly468J/IMG-1296.jpg" />
+  <link id="imageSrcLink" rel="image_src" href="https://i.postimg.cc/y8Mg9NFD/mi-m-ch-x-86-20261229234956.png" />
   <link rel="preload" as="image" href="https://i.postimg.cc/q74DkpzJ/IMG-1341.jpg" />
 
   <!-- Twitter / X Link Preview Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta id="twitterTitle" name="twitter:title" content="milkmeow shop — กลางเดิมพัน รับส่งของขวัญFF" />
   <meta id="twitterDescription" name="twitter:description" content="กลางเดิมพัน รับส่งของขวัญFF • ส่งสลิปช้าสุดไม่เกิน 15 นาที ค้านช็อตยึดเสียงกลางเป็นหลัก 🎀" />
-  <meta id="twitterImage" name="twitter:image" content="https://i.postimg.cc/d3Ly468J/IMG-1296.jpg" />
+  <meta id="twitterImage" name="twitter:image" content="https://i.postimg.cc/y8Mg9NFD/mi-m-ch-x-86-20261229234956.png" />
 
   <!-- PWA / Add to Home Screen Standalone App Support (iOS Safari, Android Chrome, Edge, All Devices) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -781,6 +783,7 @@
     const STORAGE_BUCKET = 'shop-media';
 
     const DEFAULT_LOGO_URL = 'https://i.postimg.cc/d3Ly468J/IMG-1296.jpg';
+    const DEFAULT_OG_PREVIEW_URL = 'https://i.postimg.cc/y8Mg9NFD/mi-m-ch-x-86-20261229234956.png';
     const DEFAULT_BANNER_URL = 'https://i.postimg.cc/J0vBgXqs/IMG-1295.gif';
     const DEFAULT_CARD_IMAGE_URL = 'https://i.postimg.cc/63Q2pcbz/IMG-1299.jpg';
     const DEFAULT_SHOP_NOTICE = 'ส่งสลิปช้าสุดไม่เกิน 15 นาที ค้านช็อตยึดเสียงกลางเป็นหลัก';
@@ -1086,13 +1089,14 @@
       try {
         const st = appState.store || FALLBACK_STORE;
         const logo = st.logo_url || DEFAULT_LOGO_URL;
+        const previewImg = DEFAULT_OG_PREVIEW_URL;
         const name = st.store_name || 'milkmeow shop';
         const subtitle = st.subtitle || 'กลางเดิมพัน รับส่งของขวัญFF';
         const notice = (st.shop_notice && st.shop_notice.trim()) ? st.shop_notice.trim() : DEFAULT_SHOP_NOTICE;
         const fullTitle = `${name} — ${subtitle}`;
         const fullDesc = `${subtitle} • ${notice} 🎀`;
 
-        // Sync Browser Title & Link Preview Meta Tags with Current Store Data
+        // Sync Browser Title & Link Preview Meta Tags (Keep Crisp Landscape OG Preview Image)
         document.title = fullTitle;
         const setMeta = (id, attr, val) => {
           const el = document.getElementById(id);
@@ -1102,19 +1106,19 @@
         setMeta('ogSiteName', 'content', name);
         setMeta('ogTitle', 'content', fullTitle);
         setMeta('ogDescription', 'content', fullDesc);
-        setMeta('ogImage', 'content', logo);
-        setMeta('ogImageUrl', 'content', logo);
-        setMeta('ogImageSecure', 'content', logo);
+        setMeta('ogImage', 'content', previewImg);
+        setMeta('ogImageUrl', 'content', previewImg);
+        setMeta('ogImageSecure', 'content', previewImg);
         setMeta('ogImageAlt', 'content', fullTitle);
         setMeta('twitterTitle', 'content', fullTitle);
         setMeta('twitterDescription', 'content', fullDesc);
-        setMeta('twitterImage', 'content', logo);
+        setMeta('twitterImage', 'content', previewImg);
         setMeta('appleAppTitle', 'content', name);
         setMeta('appNameMeta', 'content', name);
         setMeta('msTileImage', 'content', logo);
 
         const imgSrcLink = document.getElementById('imageSrcLink');
-        if (imgSrcLink && logo) imgSrcLink.href = logo;
+        if (imgSrcLink && previewImg) imgSrcLink.href = previewImg;
 
         const isHttp = /^https?:$/i.test(window.location.protocol);
         const cleanPageUrl = isHttp ? `${window.location.origin}${window.location.pathname}` : '';
@@ -1129,7 +1133,7 @@
           ogUrlEl.setAttribute('content', cleanPageUrl);
         }
 
-        // Sync All Home Screen & Browser Icons
+        // Sync All Home Screen & Browser Icons (Square Logo)
         ['appleTouchIcon', 'appleTouchIcon180', 'appleTouchIcon167', 'appleTouchIcon152', 'faviconIcon', 'shortcutIcon'].forEach((iconId) => {
           const iconEl = document.getElementById(iconId);
           if (iconEl) iconEl.href = logo;
