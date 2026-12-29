@@ -13,10 +13,14 @@
   <meta id="ogTitle" property="og:title" content="milkmeow shop — กลางเดิมพัน รับส่งของขวัญFF" />
   <meta id="ogDescription" property="og:description" content="กลางเดิมพัน รับส่งของขวัญFF • ส่งสลิปช้าสุดไม่เกิน 15 นาที ค้านช็อตยึดเสียงกลางเป็นหลัก 🎀" />
   <meta id="ogImage" property="og:image" content="https://i.postimg.cc/d3Ly468J/IMG-1296.jpg" />
+  <meta id="ogImageUrl" property="og:image:url" content="https://i.postimg.cc/d3Ly468J/IMG-1296.jpg" />
   <meta id="ogImageSecure" property="og:image:secure_url" content="https://i.postimg.cc/d3Ly468J/IMG-1296.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1200" />
   <meta id="ogImageAlt" property="og:image:alt" content="milkmeow shop — กลางเดิมพัน รับส่งของขวัญFF" />
-  <meta id="ogUrl" property="og:url" content="" />
+  <link id="imageSrcLink" rel="image_src" href="https://i.postimg.cc/d3Ly468J/IMG-1296.jpg" />
+  <link rel="preload" as="image" href="https://i.postimg.cc/q74DkpzJ/IMG-1341.jpg" />
 
   <!-- Twitter / X Link Preview Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -124,10 +128,30 @@
       font-family: 'Prompt', sans-serif;
       color: var(--ink);
       background: radial-gradient(circle at top left, var(--bg-1) 0%, var(--bg-2) 45%, var(--bg-3) 100%);
-      background-attachment: fixed;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
       transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    /* Full-Viewport Auto-Fit Crisp Background Layer (Prevents iOS Safari Fixed-BG Zoom/Blur Bug) */
+    #siteBgLayer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transform: translateZ(0);
+    }
+    #siteBgLayer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     /* Cute Pastel Gradient Title (Follows Active Theme) */
@@ -470,6 +494,11 @@
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-pink-100 selection:text-pink-700">
+
+  <!-- Full-Viewport Crisp Auto-Fit Background Image -->
+  <div id="siteBgLayer" aria-hidden="true">
+    <img src="https://i.postimg.cc/q74DkpzJ/IMG-1341.jpg" alt="" decoding="async" fetchpriority="high" onerror="this.style.display='none'" />
+  </div>
 
   <!-- Ambient Falling Sakura Petals & Misty Snow Overlay -->
   <canvas id="ambientEffectCanvas" aria-hidden="true"></canvas>
@@ -1074,6 +1103,7 @@
         setMeta('ogTitle', 'content', fullTitle);
         setMeta('ogDescription', 'content', fullDesc);
         setMeta('ogImage', 'content', logo);
+        setMeta('ogImageUrl', 'content', logo);
         setMeta('ogImageSecure', 'content', logo);
         setMeta('ogImageAlt', 'content', fullTitle);
         setMeta('twitterTitle', 'content', fullTitle);
@@ -1083,10 +1113,20 @@
         setMeta('appNameMeta', 'content', name);
         setMeta('msTileImage', 'content', logo);
 
+        const imgSrcLink = document.getElementById('imageSrcLink');
+        if (imgSrcLink && logo) imgSrcLink.href = logo;
+
         const isHttp = /^https?:$/i.test(window.location.protocol);
         const cleanPageUrl = isHttp ? `${window.location.origin}${window.location.pathname}` : '';
         if (cleanPageUrl) {
-          setMeta('ogUrl', 'content', cleanPageUrl);
+          let ogUrlEl = document.getElementById('ogUrl');
+          if (!ogUrlEl) {
+            ogUrlEl = document.createElement('meta');
+            ogUrlEl.id = 'ogUrl';
+            ogUrlEl.setAttribute('property', 'og:url');
+            document.head.appendChild(ogUrlEl);
+          }
+          ogUrlEl.setAttribute('content', cleanPageUrl);
         }
 
         // Sync All Home Screen & Browser Icons
