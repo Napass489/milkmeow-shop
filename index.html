@@ -895,7 +895,7 @@
 
     // Rules Popup Active Section State
     let activeRulesParsed = [];
-    let activeRuleSectionId = 'all';
+    let activeRuleSectionId = '';
 
     // Auth & Role Verification State
     let authSession = null;
@@ -2002,7 +2002,7 @@
         bodyHtml = renderContactModalContent(card);
       } else if (kind === 'rules') {
         activeRulesParsed = parseRulesSections(card.modal_content || '');
-        activeRuleSectionId = 'all';
+        activeRuleSectionId = activeRulesParsed.length ? activeRulesParsed[0].id : '';
         bodyHtml = `
           <div class="space-y-3">
             <!-- Search Input -->
@@ -2366,9 +2366,13 @@
 
       const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
 
-      const pillTabs = [{ id: 'all', title: 'ทั้งหมด' }, ...activeRulesParsed];
+      if (!activeRulesParsed.some((s) => s.id === activeRuleSectionId)) {
+        activeRuleSectionId = activeRulesParsed.length ? activeRulesParsed[0].id : '';
+      }
+
+      const pillTabs = activeRulesParsed;
       catBar.innerHTML = pillTabs.map((sec) => {
-        const active = sec.id === activeRuleSectionId;
+        const active = !q && sec.id === activeRuleSectionId;
         return `
           <button type="button" onclick="selectRuleSection('${escapeHtml(sec.id)}')" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all ${active
             ? 'theme-btn-grad'
@@ -2378,7 +2382,7 @@
         `;
       }).join('');
 
-      const targetSections = activeRuleSectionId === 'all'
+      const targetSections = q
         ? activeRulesParsed
         : activeRulesParsed.filter((s) => s.id === activeRuleSectionId);
 
@@ -2392,8 +2396,8 @@
       if (!filteredCards.length) {
         listEl.innerHTML = `
           <div class="rounded-2xl bg-[#FFF8FB] border theme-border p-6 text-center space-y-1">
-            <p class="text-xs sm:text-sm font-semibold text-milk-ink">ไม่พบข้อความที่ตรงกับ "${escapeHtml(q)}" ค่ะ 🌷</p>
-            <p class="text-[11px] text-milk-muted">ลองค้นหาคำอื่นหรือเลือกดูหมวด "ทั้งหมด" นะคะ</p>
+            <p class="text-xs sm:text-sm font-semibold text-milk-ink">${q ? `ไม่พบข้อความที่ตรงกับ "${escapeHtml(q)}" ค่ะ 🌷` : 'ยังไม่มีข้อความในหมวดนี้ค่ะ 🌷'}</p>
+            <p class="text-[11px] text-milk-muted">${q ? 'ลองค้นหาคำอื่นอีกครั้งนะคะ' : 'ลองเลือกดูหมวดอื่นด้านบนนะคะ'}</p>
           </div>
         `;
         return;
@@ -2417,6 +2421,8 @@
 
     function selectRuleSection(sectionId) {
       activeRuleSectionId = sectionId;
+      const searchEl = document.getElementById('rulesSearchInput');
+      if (searchEl && searchEl.value) searchEl.value = '';
       renderRulesModalBody();
     }
 
